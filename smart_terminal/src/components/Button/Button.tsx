@@ -1,7 +1,9 @@
 import React from "react";
 import { TouchableOpacity, Text, StyleSheet, TouchableOpacityProps, View } from "react-native";
-import { Icon } from "@rneui/themed";
-import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
+import AntDesign from "@expo/vector-icons/AntDesign";
+import Entypo from "@expo/vector-icons/Entypo";
+import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 
 interface ButtonProps extends TouchableOpacityProps {
   title: string;
@@ -22,15 +24,15 @@ const Button: React.FC<ButtonProps> = ({ title, color, onPress, notification, ..
   return (
     <View style={[styles.container, { backgroundColor: color }]}>
       <View style={styles.line}>
-        <Icon name="keyboard-arrow-down" type="MaterialIcons" color="#ffffff" onPress={() => console.log("keyboard-arrow-down")} />
+        <MaterialIcons name="keyboard-arrow-down" color="#ffffff" size={24} onPress={() => console.log("keyboard-arrow-down")} />
         <FontAwesome5 name="hand-holding-usd" color="#ffffff" size={20} onPress={() => console.log("hand-holding-usd")} />
-        <Icon name="creditcard" type="ant-design" color="#ffffff" onPress={() => console.log("creditcard")} />
+        <AntDesign name="credit-card" color="#ffffff" size={24} onPress={() => console.log("creditcard")} />
         <FontAwesome5 name="tags" color="#ffffff" size={20} onPress={() => console.log("tags")} />
         <View>
           <FontAwesome5 name="shopping-bag" color="#ffffff" size={20} onPress={() => console.log("shopping-bag")} />
           {notification !== undefined && notification > 0 && <NotificationBadge count={notification} />}
         </View>
-        <Icon name="dots-three-vertical" type="entypo" color="#ffffff" onPress={() => console.log("dots-three-vertical")} />
+        <Entypo name="dots-three-vertical" color="#ffffff" size={24} onPress={() => console.log("dots-three-vertical")} />
       </View>
       <View style={styles.line}>
         <TouchableOpacity style={styles.button} onPress={onPress} {...rest}>

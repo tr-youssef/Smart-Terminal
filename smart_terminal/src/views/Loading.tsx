@@ -1,16 +1,17 @@
 import React, { useEffect, useState } from "react";
 import { StyleSheet, View, Text, TouchableOpacity } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
-import { useNavigation, NavigationProp } from "@react-navigation/native";
+import { useNavigation } from "@react-navigation/native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { ActivityIndicator, MD2Colors } from "react-native-paper";
-import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
+import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 
 type RootStackParamList = {
   TabNavigator: undefined;
 };
 
 const Loading: React.FC = () => {
-  const navigation = useNavigation<NavigationProp<RootStackParamList>>();
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const [validate, setValidate] = useState(false);
 
   useEffect(() => {
@@ -21,7 +22,7 @@ const Loading: React.FC = () => {
   }, [navigation]);
 
   const handlePress = () => {
-    navigation.navigate("TabNavigator");
+    navigation.popTo("TabNavigator");
   };
 
   return (
@@ -71,10 +72,10 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   gradient1: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   gradient2: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   line: {
     width: "90%",

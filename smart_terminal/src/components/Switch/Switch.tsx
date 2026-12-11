@@ -1,5 +1,5 @@
 import { StyleSheet, Dimensions, TouchableOpacity, View } from "react-native";
-import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
+import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 import React, { useState } from "react";
 
 type SwitchProps = {

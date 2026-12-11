@@ -4,7 +4,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import Number from "../components/Number/Number";
 import Button from "../components/Button/Button";
 import { useNavigation } from "@react-navigation/native";
-import { StackNavigationProp } from "@react-navigation/stack";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 
 type RootStackParamList = {
   Keypad: undefined;
@@ -14,7 +14,7 @@ const Keypad: React.FC = () => {
   const [totalAmount, setTotalAmount] = useState(0);
   const [paymentAmount, setPaymentAmount] = useState(0);
   const [operator, setOperator] = useState<string | null>(null);
-  const navigation = useNavigation<StackNavigationProp<RootStackParamList, "Keypad">>();
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList, "Keypad">>();
 
   const handleDigitPress = (digit: number) => {
     if (operator === null) {

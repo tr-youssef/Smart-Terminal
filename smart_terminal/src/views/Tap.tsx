@@ -5,21 +5,21 @@ import { BlurView } from "expo-blur";
 import HalfCreditCardTop from "../components/HalfCreditCard/HalfCreditCardTop";
 import HalfCreditCardBottom from "../components/HalfCreditCard/HalfCreditCardBottom";
 import { RouteProp } from "@react-navigation/native";
-import { StackNavigationProp } from "@react-navigation/stack";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useRoute, useNavigation } from "@react-navigation/native";
 
 type RootStackParamList = {
   Tap: { total: number };
-  Payments: {};
+  TabNavigator: { screen: "Payments" };
 };
 
 const Tap: React.FC = () => {
   const route = useRoute<RouteProp<RootStackParamList, "Tap">>();
-  const navigation = useNavigation<StackNavigationProp<RootStackParamList, "Tap">>();
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList, "Tap">>();
 
   const { total } = route.params;
   const handleCancel = () => {
-    navigation.navigate("Payments", {});
+    navigation.popTo("TabNavigator", { screen: "Payments" });
   };
   return (
     <View style={styles.container}>
@@ -61,10 +61,10 @@ const styles = StyleSheet.create({
   },
 
   gradient1: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   gradient2: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   blurContainer: {
     marginTop: 20,

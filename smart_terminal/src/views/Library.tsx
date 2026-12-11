@@ -3,10 +3,10 @@ import Items from "../components/Items/Items";
 import React, { useState } from "react";
 import Button from "../components/Button/Button";
 import DropDownPicker from "react-native-dropdown-picker";
-import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons";
-import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
+import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
+import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 import { useNavigation } from "@react-navigation/native";
-import { StackNavigationProp } from "@react-navigation/stack";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 
 type Item = {
   name: string;
@@ -26,7 +26,7 @@ const Library: React.FC = () => {
   ]);
   const [open, setOpen] = useState(false);
   const [value, setValue] = useState("coffee");
-  const navigation = useNavigation<StackNavigationProp<RootStackParamList, "Library">>();
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList, "Library">>();
 
   const addToCard = (item: Item) => {
     setCard((prevCard) => [...prevCard, item]);

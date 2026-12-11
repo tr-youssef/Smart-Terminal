@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View, Dimensions, Image, TouchableOpacity } from "react-native";
-import FontAwesome5 from "react-native-vector-icons/FontAwesome5";
+import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 import React, { useState } from "react";
 
 type PictureType = "cappucino" | "caramel" | "honey" | "choclate" | "espresso" | "flat" | "london";
