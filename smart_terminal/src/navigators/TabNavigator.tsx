@@ -1,12 +1,22 @@
 import React, { useState, useEffect } from "react";
 import { createBottomTabNavigator, BottomTabBarProps } from "@react-navigation/bottom-tabs";
-import { Icon } from "@rneui/themed";
+import Entypo from "@expo/vector-icons/Entypo";
+import FontAwesome from "@expo/vector-icons/FontAwesome";
+import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 import Keypad from "../views/Keypad";
 import { View, TouchableOpacity, Text, StyleSheet } from "react-native";
 import StackNavigator from "./StackNavigator";
 import Payments from "../views/Payments";
 
-type CustomTabOptions = { headerShown: boolean; tabBarLabel: string; iconName: string; iconType: string };
+type IconType = "font-awesome" | "FontAwesome5" | "entypo";
+type CustomTabOptions = { headerShown: boolean; tabBarLabel: string; iconName: string; iconType: IconType };
+
+const TabIcon: React.FC<{ name: string; type: IconType }> = ({ name, type }) => {
+  const props = { color: "#737B92", size: 20 };
+  if (type === "FontAwesome5") return <FontAwesome5 name={name as React.ComponentProps<typeof FontAwesome5>["name"]} {...props} />;
+  if (type === "entypo") return <Entypo name={name as React.ComponentProps<typeof Entypo>["name"]} {...props} />;
+  return <FontAwesome name={name as React.ComponentProps<typeof FontAwesome>["name"]} {...props} />;
+};
 
 const Tab = createBottomTabNavigator();
 const getScreenOptions = (options: CustomTabOptions) => options;
@@ -33,7 +43,7 @@ const TabBarComponent: React.FC<BottomTabBarProps> = ({ state, descriptors, navi
 
         return (
           <TouchableOpacity key={route.key} style={[styles.tabButton, isFocused && styles.tabButtonFocused]} onPress={onPress}>
-            <Icon name={iconName} type={iconType} color={"#737B92"} size={20} />
+            <TabIcon name={iconName} type={iconType} />
           </TouchableOpacity>
         );
       })}
@@ -83,7 +93,7 @@ const TabNavigator: React.FC = (props) => {
           headerShown: false,
           tabBarLabel: "Menu",
           iconName: "menu",
-          iconType: "ntypo",
+          iconType: "entypo",
         })}
       />
     </Tab.Navigator>

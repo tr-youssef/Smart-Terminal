@@ -7,7 +7,7 @@ import Library from "./Library";
 
 type ScreenType = "keypad" | "library";
 
-const Payments = ({ navigation }) => {
+const Payments = () => {
   const [screen, setScreen] = useState<ScreenType>("keypad");
   return (
     <SafeAreaView edges={["top"]} style={styles.safeArea}>
@@ -15,7 +15,7 @@ const Payments = ({ navigation }) => {
         <View style={styles.lineButton}>
           <Switch screen={screen} setScreen={setScreen} />
         </View>
-        {screen === "keypad" ? <Keypad navigation={navigation} /> : <Library navigation={navigation} />}
+        {screen === "keypad" ? <Keypad /> : <Library />}
       </View>
     </SafeAreaView>
   );
